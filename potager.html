@@ -103,6 +103,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 footer a{color:var(--mut)}
 @media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.hero{padding-top:34px}.ticks span:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.js .rv{opacity:0;filter:blur(12px);transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{opacity:1;filter:none;transform:none}
+.js .hero .tag,.js .hero h1,.js .hero .lead,.js .hero .cta,.js .hero .demo{animation:hin 1s cubic-bezier(.2,.7,.2,1) both}
+.js .hero h1{animation-delay:.1s}.js .hero .lead{animation-delay:.22s}.js .hero .cta{animation-delay:.34s}.js .hero .demo{animation-delay:.46s}
+@keyframes hin{from{opacity:0;filter:blur(14px);transform:translateY(22px)}to{opacity:1;filter:none;transform:none}}
+.js .steps div.rv::before{transition:transform .6s cubic-bezier(.3,1.4,.4,1) .35s;transform:scale(0)}.js .steps div.rv.in::before{transform:scale(1)}
+.c,.steps div{transition:transform .25s ease,box-shadow .25s ease}.c:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(0,0,0,.3)}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .hero *{animation:none!important;transition:none!important;opacity:1!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body id="top">
@@ -204,6 +212,18 @@ footer a{color:var(--mut)}
 
 <footer><div class="w"><a class="brand" href="./" style="font-size:18px"><svg viewBox="0 0 630 440" aria-hidden="true" style="width:40px;height:28px"><use href="#lg"/></svg>mulot</a><span>Planification maraîchère</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span><a href="mailto:contact@mulot-app.fr">contact@mulot-app.fr</a><span>© 2026 Mulot</span></div></footer>
 
+<script>
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.classList.add('js');
+var els=document.querySelectorAll('section h2,section .sub,.grid>.c,.steps>div,section form,.band .w>p');
+els.forEach(function(e){var i=0,s=e.previousElementSibling;while(s){i++;s=s.previousElementSibling}e.style.setProperty('--i',Math.min(i,6));e.classList.add('rv')});
+function show(e){e.classList.add('in')}
+if(!('IntersectionObserver' in window)){els.forEach(show);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight)show(e)})},2500);
+})();
+</script>
 <script>
 /* ===== Démo : potager isométrique ===== */
 (function(){
