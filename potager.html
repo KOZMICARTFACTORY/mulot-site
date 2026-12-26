@@ -157,6 +157,7 @@ footer a{color:var(--mut)}
 <div class="c"><span class="st soon">En préparation</span><h3>Ce week-end au jardin</h3><p>Une courte liste : ce qu'il faut semer, arroser, récolter ces deux jours-là. Rien de plus.</p></div>
 <div class="c"><span class="st soon">En préparation</span><h3>Arrosage selon la météo</h3><p>Pas de pluie depuis cinq jours et 30 degrés ? Mulot te le rappelle. Il a plu hier ? Il te laisse tranquille.</p></div>
 <div class="c"><span class="st soon">En préparation</span><h3>Ta saison en chiffres</h3><p>Les kilos récoltés, la valeur au prix du marché, ce que ton potager t'a fait économiser.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Un engrais vert qui convient</h3><p>Un carré se libère en fin d'été ? Mulot te propose l'engrais vert adapté à ce que tu y as cultivé et à ce que tu y planteras ensuite. Pas de moutarde avant les choux, pas de vesce avant les haricots.</p></div>
 <div class="c"><span class="st soon">En préparation</span><h3>Trop de courgettes ?</h3><p>Mulot repère les récoltes qui arrivent toutes en même temps, pour que tu étales tes semis ou que tu en donnes.</p></div>
 <div class="c"><span class="st soon">En réflexion</span><h3>La frise photo de ta saison</h3><p>Une photo de chaque carré de temps en temps, et Mulot en fait un film de ton potager qui pousse.</p></div>
 </div></div></section>
@@ -191,6 +192,7 @@ footer a{color:var(--mut)}
 <label><input type="checkbox" name="int" value="arrosage"><span>Rappels d'arrosage</span></label>
 <label><input type="checkbox" name="int" value="bilan"><span>Bilan de saison</span></label>
 <label><input type="checkbox" name="int" value="partage"><span>Jardiner à plusieurs</span></label>
+<label><input type="checkbox" name="int" value="engrais"><span>Engrais verts conseillés</span></label>
 <label><input type="checkbox" name="int" value="frise"><span>Frise photo</span></label>
 </div></div>
 <div><span class="lab" id="l2">Combien paierais-tu par an pour cet outil ? <span class="help">Pour nous aider à fixer un prix juste.</span></span>
@@ -291,7 +293,7 @@ var bx=document.getElementById('bx'),bh=document.getElementById('bh');
 function fiche(){
  if(sel<0){bh.textContent='Touche un carré';bx.textContent='Tu verras quoi y planter, combien de pieds, et ce qui vient ensuite.';return}
  var b=BEDS[sel],c=cur(b);
- if(!c){var nx=null;b.c.forEach(function(q){if(q.s>t&&!nx)nx=q});bh.textContent='Carré libre';bx.textContent=nx?'Prochaine culture prévue : '+nx.n.toLowerCase()+', à partir de '+MONTHS[Math.floor(nx.s)]+'.':'Carré libre. Mulot te propose un engrais vert pour reposer la terre.';return}
+ if(!c){var nx=null;b.c.forEach(function(q){if(q.s>t&&!nx)nx=q});bh.textContent='Carré libre';bx.textContent=nx?'Prochaine culture prévue : '+nx.n.toLowerCase()+', à partir de '+MONTHS[Math.floor(nx.s)]+'.':'Carré libre. Mulot te propose un engrais vert adapté à la culture suivante, par exemple de la phacélie, pour reposer la terre.';return}
  var F=FICHE[c.k];bh.textContent=F[0];bx.textContent=F[1]+' '+F[2]}
 function events(){
  var m=Math.floor(t),out=[];
