@@ -15,10 +15,7 @@
 <meta property="og:url" content="https://mulot-app.fr/potager.html">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://mulot-app.fr/mulot-partage.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--ink:#1d1d1f;--ink2:#424245;--mut:#6e6e73;--bg:#f5f5f7;--card:#fff;--line:#d9d9de;--g1:#236b43;--g2:#2e7d4f;--g3:#3aa56b;--mint:#eef0ee;--carrot:#b9540f;--carrotbg:#fdebdc;--hero:#e9ebe8;--nav:rgba(245,245,247,.8);--inb:#fff;color-scheme:light}
 *{box-sizing:border-box}
@@ -348,12 +345,12 @@ f.addEventListener("submit",function(e){
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)){say("Cet e-mail ne semble pas valide. Vérifie-le et réessaie.","err");f.email.focus();return}
  if(!d.consent){say("Coche la case pour que nous puissions te prévenir de l'ouverture.","err");return}
  go.disabled=true;go.textContent="Envoi…";
- fetch(U+"/rest/v1/potager_attente",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)}).then(function(r){
+ fetch(U+"/rest/v1/potager_attente",{method:"POST",headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)}).then(function(r){
   if(r.ok){say("C'est noté, merci ! Tu recevras un e-mail à l'ouverture de Mulot Potager.","ok");f.reset()}
   else if(r.status===409){say("Tu es déjà inscrit(e) avec cet e-mail. Rien d'autre à faire.","ok")}
   else{throw new Error(r.status)}
- }).catch(function(){
-  out.className="msg err";out.innerHTML="L'envoi n'a pas marché. Tu peux nous écrire directement : <a href=\""+mail(d)+"\">envoyer mon inscription par e-mail</a>."
+ }).catch(function(er){
+  out.className="msg err";out.innerHTML="L'envoi n'a pas marché (code "+(er&&er.message||"réseau")+"). Tu peux nous écrire directement : <a href=\""+mail(d)+"\">envoyer mon inscription par e-mail</a>."
  }).then(function(){go.disabled=false;go.textContent="Ça m'intéresse"})
 });
 })();
