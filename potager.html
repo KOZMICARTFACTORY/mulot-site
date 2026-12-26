@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mulot Potager, ton potager qui pousse en 3D</title>
+<meta name="claude:search" content="Page de présentation de Mulot Potager, application française de planification de potager pour particuliers et petites surfaces. Démonstration interactive d'un potager en carrés vu en 3D : une frise de saison fait pousser les cultures, une alerte gel à tester. Fonctions, statut de chaque fonction, formulaire ça m'intéresse.">
+<meta name="description" content="Mulot Potager : un potager en carrés qui pousse sous tes yeux, de mars à octobre. Quoi semer, quand, alerte gel, rotation, récoltes à venir. Dis-nous si ça t'intéresse.">
+<link rel="canonical" href="https://mulot-app.fr/potager.html">
+<meta property="og:title" content="Mulot Potager, ton potager qui pousse en 3D">
+<meta property="og:description" content="Fais défiler la saison : ton potager pousse, l'alerte gel te prévient, les récoltes arrivent.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mulot-app.fr/potager.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://mulot-app.fr/mulot-partage.jpg">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#1d1d1f;--ink2:#424245;--mut:#6e6e73;--bg:#f5f5f7;--card:#fff;--line:#d9d9de;--g1:#236b43;--g2:#2e7d4f;--g3:#3aa56b;--mint:#eef0ee;--carrot:#b9540f;--carrotbg:#fdebdc;--hero:#e9ebe8;--nav:rgba(245,245,247,.8);--inb:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f5f5f7;--ink2:#c7c7cc;--mut:#98989d;--bg:#141614;--card:#1f221f;--line:#363a36;--g1:#8ddcae;--g2:#3a9a65;--g3:#5fc489;--mint:#2a2e2a;--carrot:#ffb27a;--carrotbg:#3b2414;--hero:#222622;--nav:rgba(20,22,20,.8);--inb:#181b18;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#f5f5f7;--ink2:#c7c7cc;--mut:#98989d;--bg:#141614;--card:#1f221f;--line:#363a36;--g1:#8ddcae;--g2:#3a9a65;--g3:#5fc489;--mint:#2a2e2a;--carrot:#ffb27a;--carrotbg:#3b2414;--hero:#222622;--nav:rgba(20,22,20,.8);--inb:#181b18;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3,p{margin:0}
+.w{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--nav)}
+nav .w{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:750;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:46px;height:32px;color:var(--g1)}
+nav .sp{margin-left:auto;font-size:14.5px}
+nav .sp a{text-decoration:none;color:var(--g1);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font-size:17px;font-weight:600;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--g2);color:#fff;box-shadow:none}
+.btn:hover{background:var(--g1);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:var(--card);color:var(--g1);border-color:var(--line);box-shadow:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g3);outline-offset:2px}
+.hero{padding:56px 0 20px;text-align:center}
+.tag{display:inline-block;font-size:14.5px;font-weight:600;color:var(--g1);background:var(--mint);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:800;text-wrap:balance;max-width:14em;margin:0 auto}
+h1 em{font-style:normal;color:var(--g2)}
+.lead{font-size:clamp(18px,2.1vw,21px);color:var(--ink2);margin:20px auto 0;max-width:34em;text-wrap:pretty}
+.cta{margin-top:26px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.help{font-weight:400;color:var(--mut);font-size:14.5px}
+/* démo */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:26px;margin:34px auto 0;padding:14px;max-width:940px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 48px -32px rgba(0,0,0,.25);text-align:left}
+.cv{position:relative;border-radius:18px;overflow:hidden;background:#e9ebe8}
+canvas{display:block;width:100%;height:auto}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--g2);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.play:hover{background:var(--g1)}
+input[type=range]{width:100%;height:44px;accent-color:var(--g2);margin:0;background:none}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);padding:0 4px;margin-top:-6px}
+.ticks b{color:var(--g1);font-weight:700}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.box{background:var(--mint);border-radius:16px;padding:14px 16px;font-size:16px}
+.box.wide{grid-column:1/-1}
+.box h3{font-size:15px;letter-spacing:.01em;margin-bottom:6px;color:var(--g1)}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:2px 0}
+.frost{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#2b5fa8;color:#fff;border-color:#2b5fa8}
+.fine{font-size:13.5px;color:var(--mut);margin-top:10px;text-align:center}
+section{padding:60px 0}
+h2{font-size:clamp(28px,4.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+.sub{color:var(--ink2);margin-top:12px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:30px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.c h3{font-size:19.5px;letter-spacing:-.01em}
+.c p{color:var(--ink2);font-size:16px}
+.st{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--g1)}
+.st.soon{background:var(--carrotbg);color:var(--carrot)}
+.c img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:6px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.steps div{background:var(--card);border-radius:20px;padding:22px 22px 22px 70px;position:relative;border:1px solid var(--line)}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--g2);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--ink2);font-size:16px}
+.sign{max-width:640px;margin:0 auto}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin-top:28px;display:grid;gap:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 48px -34px rgba(0,0,0,.22)}
+label,.lab{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+input[type=email],textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--inb);color:var(--ink);font:inherit;font-size:17px}
+textarea{min-height:92px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;font-weight:500}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--inb);cursor:pointer;font-size:16px}
+.opts input:checked+span{background:var(--g2);color:#fff;border-color:var(--g2)}
+.opts input:focus-visible+span{outline:3px solid var(--g3);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--ink2)}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--g2)}
+.msg{padding:14px 16px;border-radius:14px;font-size:16px}
+.msg.ok{background:var(--mint);color:var(--g1)}
+.msg.err{background:#fde8e1;color:#8a2c0f}
+:root[data-theme="dark"] .msg.err{background:#3a1c12;color:#ffb89c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg.err{background:#3a1c12;color:#ffb89c}}
+.hp{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+footer{border-top:1px solid var(--line);padding:28px 0 max(28px,env(safe-area-inset-bottom));font-size:14.5px;color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer a{color:var(--mut)}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.hero{padding-top:34px}.ticks span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="195 285 630 440"><path d="M547 428L537 435L536 448L542 455L553 457L562 451L564 439L562 434L556 429ZM205 576L206 584L213 589L289 590L290 610L288 613L233 614L227 619L227 627L230 631L235 633L287 633L290 636L290 655L287 658L255 658L251 660L248 665L249 673L254 677L290 678L297 695L306 707L316 715L336 723L359 723L378 715L393 701L405 677L443 677L468 673L492 666L548 641L586 633L615 633L617 635L617 656L615 658L578 659L555 664L542 669L538 673L538 683L547 688L582 678L616 677L619 680L626 698L633 707L643 715L662 723L686 723L703 716L720 701L730 679L733 677L810 677L816 670L815 663L809 658L734 658L731 655L731 636L734 633L787 633L794 628L795 621L789 614L735 614L731 611L731 592L733 589L765 589L772 584L773 577L769 571L764 569L733 569L731 566L731 373L729 361L718 335L698 313L679 302L658 296L634 296L610 303L595 312L583 323L572 338L559 371L516 364L484 366L461 371L452 344L441 327L423 310L400 299L387 296L364 296L347 300L330 308L318 317L305 332L297 346L291 365L290 566L288 569L210 570ZM641 679L643 677L705 677L707 681L704 687L691 699L679 703L669 703L653 696L645 688ZM314 679L316 677L378 677L380 682L364 699L352 703L341 703L328 698L317 687ZM638 636L640 633L708 633L711 638L711 654L708 658L641 658L638 655ZM310 637L313 633L380 633L383 636L383 654L380 658L313 658L310 654ZM638 592L640 589L708 589L711 593L711 609L707 614L642 614L638 610ZM617 591L617 611L614 614L580 614L556 618L527 628L487 647L460 655L435 658L406 658L404 656L404 635L406 633L435 633L467 628L493 619L533 600L571 590L615 589ZM404 611L404 591L406 589L446 590L469 595L481 601L470 607L451 612L407 614ZM310 592L313 589L381 589L383 592L383 610L379 614L314 614L310 609ZM404 464L407 460L413 459L422 468L482 544L496 552L513 554L524 552L537 545L547 535L603 463L608 459L612 459L617 464L617 567L615 569L574 570L551 574L525 582L508 590L488 581L462 573L431 569L406 569L404 567ZM317 353L324 342L336 330L347 323L366 317L384 317L403 323L414 330L426 342L437 364L440 391L447 397L494 386L527 386L574 397L581 390L582 372L588 353L595 342L611 327L625 320L637 317L655 317L674 323L685 330L701 348L709 368L710 391L706 406L696 423L681 437L664 445L659 451L659 458L667 465L673 464L687 458L708 441L710 443L710 568L639 568L637 457L627 443L620 439L609 437L600 439L592 444L529 524L522 530L513 533L503 532L491 523L428 443L417 438L399 440L389 448L383 461L382 568L312 569L310 566L310 444L314 442L329 455L350 465L357 464L362 458L361 449L336 434L322 419L314 404L311 392L311 372Z" fill="currentColor" fill-rule="evenodd"/><path d="M659 365L648 365L637 368L624 375L616 383L608 401L608 419L619 419L633 415L643 409L651 401L659 384Z" fill="#21B281"/></symbol></defs></svg>
+<nav><div class="w"><a class="brand" href="./" aria-label="Mulot, accueil"><svg viewBox="0 0 630 440" aria-hidden="true"><use href="#lg"/></svg>mulot</a><span class="sp"><a href="#inscription">Ça m'intéresse</a></span></div></nav>
+
+<header class="hero"><div class="w">
+<span class="tag">Bientôt : Mulot Potager</span>
+<h1>Ton potager, <em>qui pousse</em> sous tes yeux.</h1>
+<p class="lead">Quatre carrés, une saison. Fais glisser la frise de mars à octobre : tes légumes poussent, l'alerte gel te prévient, les récoltes arrivent. C'est ce que Mulot Potager te montrera pour ton propre jardin.</p>
+
+<div class="demo" id="demo">
+<div class="cv"><canvas id="cv" width="900" height="560" role="img" aria-label="Potager de quatre carrés vu en 3D, dont les cultures poussent de mars à octobre"></canvas></div>
+<div class="ctl"><button class="play" id="play" type="button" aria-label="Lancer la saison">▶</button>
+<div><input id="t" type="range" min="3" max="10.9" step="0.05" value="3.2" aria-label="Mois de la saison"><div class="ticks" aria-hidden="true"><span>Mars</span><span>Avril</span><span>Mai</span><span>Juin</span><span>Juillet</span><span>Août</span><span>Sept.</span><span>Oct.</span></div></div></div>
+<div class="info">
+<div class="box" aria-live="polite"><h3 id="mo">En mars</h3><ul id="ev"></ul></div>
+<div class="box"><h3>Et si ça gèle cette nuit ?</h3><div class="frost"><button class="chip" id="fr" type="button" aria-pressed="false">Simuler une gelée</button></div><p id="frm" style="margin-top:8px">Mulot regarde la météo de ton terrain et te prévient la veille.</p></div>
+<div class="box wide" aria-live="polite"><h3 id="bh">Touche un carré</h3><p id="bx"></p></div>
+</div>
+<p class="fine">Illustration de ce que sera Mulot Potager. La vue 3D est en préparation.</p>
+</div>
+<div class="cta"><a class="btn" href="#inscription">Ça m'intéresse</a><a class="btn sec" href="#fonctions">Voir ce que ça fait</a></div>
+</div></header>
+
+<section><div class="w">
+<h2>Pensé pour les petites surfaces</h2>
+<p class="sub">Un carré de 1 m², des jardinières sur un balcon, un coin de jardin partagé. Tu n'as pas besoin d'un champ pour bien planifier.</p>
+<div class="grid">
+<div class="c"><h3>Le carré de 1 m²</h3><p>Tu choisis un légume, Mulot te dit combien de pieds tiennent dans ton carré et à quelle distance les planter.</p></div>
+<div class="c"><h3>Balcon et terrasse</h3><p>Pots et jardinières, avec l'exposition au soleil. Mulot te propose ce qui pousse bien chez toi, même sur deux mètres carrés.</p></div>
+<div class="c"><h3>La suite, toute seule</h3><p>Dès qu'un carré se libère, Mulot te propose ce qu'on peut y semer ensuite, pour qu'aucun carré ne reste vide.</p></div>
+</div></div></section>
+
+<section class="band" id="fonctions"><div class="w">
+<h2>Ce que Mulot Potager fait pour toi</h2>
+<p class="sub">Une partie existe déjà dans Mulot, l'outil de maraîchers. Le reste est en préparation : dis-nous ce qui t'intéresse dans le formulaire.</p>
+<div class="grid">
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>Ton jardin sur la photo aérienne</h3><p>Tu traces ta parcelle sur l'image de l'IGN. Mulot calcule la surface et te laisse la découper en carrés ou en planches.</p><img src="capture-terrain.jpg" width="1000" height="1297" loading="lazy" alt="Photo aérienne avec une parcelle dessinée en vert"></div>
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>Une alerte avant la gelée</h3><p>La météo de ton terrain, avec la pente : le froid s'installe dans les creux. Mulot te dit quoi couvrir, la veille.</p><img src="capture-relief.jpg" width="1232" height="677" loading="lazy" alt="Carte de relief avec courbes de niveau et chemins de l'eau"></div>
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>Le calendrier du semis à la récolte</h3><p>Une ligne par carré, une colonne par semaine. Tu vois d'un coup d'œil ce qu'il faut semer, planter, récolter.</p><img src="capture-calendrier.jpg" width="1400" height="626" loading="lazy" alt="Calendrier des planches semaine par semaine"></div>
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>La rotation, sans y penser</h3><p>Mulot se souvient de ce qui a poussé où. Il te prévient quand tu remets la même famille au même endroit.</p></div>
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>Au fond du jardin, sans réseau</h3><p>Tu notes ta récolte sans connexion. Tout est enregistré sur ton téléphone et part quand le réseau revient.</p></div>
+<div class="c"><span class="st">Déjà dans Mulot</span><h3>Le jardin à plusieurs</h3><p>Tu invites ta famille ou ton jardin partagé : chacun voit le plan et note ses récoltes.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Ton potager en 3D</h3><p>Tes carrés vus en relief, avec tes vraies cultures qui grandissent au fil de la saison, comme dans la démo ci-dessus.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Ce week-end au jardin</h3><p>Une courte liste : ce qu'il faut semer, arroser, récolter ces deux jours-là. Rien de plus.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Arrosage selon la météo</h3><p>Pas de pluie depuis cinq jours et 30 degrés ? Mulot te le rappelle. Il a plu hier ? Il te laisse tranquille.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Ta saison en chiffres</h3><p>Les kilos récoltés, la valeur au prix du marché, ce que ton potager t'a fait économiser.</p></div>
+<div class="c"><span class="st soon">En préparation</span><h3>Trop de courgettes ?</h3><p>Mulot repère les récoltes qui arrivent toutes en même temps, pour que tu étales tes semis ou que tu en donnes.</p></div>
+<div class="c"><span class="st soon">En réflexion</span><h3>La frise photo de ta saison</h3><p>Une photo de chaque carré de temps en temps, et Mulot en fait un film de ton potager qui pousse.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>Simple comme un jardin</h2>
+<div class="steps">
+<div><b>Dessine ton coin</b><span>Sur la photo aérienne, ou en choisissant le nombre de carrés.</span></div>
+<div><b>Choisis tes légumes</b><span>Mulot propose ce qui convient à ta région et à la saison.</span></div>
+<div><b>Suis ta saison</b><span>Il te dit quand semer, protéger, récolter. Tu notes en deux touches.</span></div>
+</div></div></section>
+
+<section class="band" id="inscription"><div class="w sign">
+<h2>Ça t'intéresse ?</h2>
+<p class="lead" style="margin-left:0">Dis-nous ce qui te plairait. On construit Mulot Potager avec ceux qui s'inscrivent, et tu seras prévenu(e) le jour de l'ouverture.</p>
+<form id="f" novalidate>
+<div><label for="em">Ton e-mail</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@exemple.fr" required></div>
+<div><span class="lab" id="l1">Tu cultives où ?</span>
+<div class="opts" role="radiogroup" aria-labelledby="l1">
+<label><input type="radio" name="profil" value="balcon"><span>Balcon ou terrasse</span></label>
+<label><input type="radio" name="profil" value="petit"><span>Potager de moins de 100 m²</span></label>
+<label><input type="radio" name="profil" value="grand"><span>Potager de plus de 100 m²</span></label>
+<label><input type="radio" name="profil" value="partage"><span>Jardin partagé ou familial</span></label>
+</div></div>
+<div><span class="lab" id="l3">Ce qui t'intéresse le plus <span class="help">(plusieurs choix possibles)</span></span>
+<div class="opts" role="group" aria-labelledby="l3">
+<label><input type="checkbox" name="int" value="3d"><span>Mon potager en 3D</span></label>
+<label><input type="checkbox" name="int" value="photo"><span>Plan sur photo aérienne</span></label>
+<label><input type="checkbox" name="int" value="gel"><span>Alerte gel</span></label>
+<label><input type="checkbox" name="int" value="rotation"><span>Rotation des cultures</span></label>
+<label><input type="checkbox" name="int" value="recoltes"><span>Récoltes à venir</span></label>
+<label><input type="checkbox" name="int" value="arrosage"><span>Rappels d'arrosage</span></label>
+<label><input type="checkbox" name="int" value="bilan"><span>Bilan de saison</span></label>
+<label><input type="checkbox" name="int" value="partage"><span>Jardiner à plusieurs</span></label>
+<label><input type="checkbox" name="int" value="frise"><span>Frise photo</span></label>
+</div></div>
+<div><span class="lab" id="l2">Combien paierais-tu par an pour cet outil ? <span class="help">Pour nous aider à fixer un prix juste.</span></span>
+<div class="opts" role="radiogroup" aria-labelledby="l2">
+<label><input type="radio" name="prix" value="0"><span>Rien, je veux du gratuit</span></label>
+<label><input type="radio" name="prix" value="10"><span>Environ 10 €</span></label>
+<label><input type="radio" name="prix" value="20"><span>Environ 20 €</span></label>
+<label><input type="radio" name="prix" value="30"><span>30 € ou plus</span></label>
+</div></div>
+<div><label for="mg">Ce qui te manque aujourd'hui pour jardiner <span class="help">(facultatif)</span></label><textarea id="mg" name="message" maxlength="600" placeholder="Par exemple : je ne sais jamais quand semer, j'oublie la rotation…"></textarea></div>
+<div class="hp" aria-hidden="true"><label>Ne pas remplir<input id="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+<label class="chk" for="cs"><input id="cs" type="checkbox" required><span>J'accepte de recevoir un e-mail à l'ouverture de Mulot Potager. Je peux me désinscrire à tout moment en écrivant à contact@mulot-app.fr. <a href="confidentialite.html">Données personnelles</a></span></label>
+<div id="out" role="status" aria-live="polite"></div>
+<button class="btn" id="go" type="submit">Ça m'intéresse</button>
+</form>
+</div></section>
+
+<footer><div class="w"><a class="brand" href="./" style="font-size:18px"><svg viewBox="0 0 630 440" aria-hidden="true" style="width:40px;height:28px"><use href="#lg"/></svg>mulot</a><span>Planification maraîchère</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span><a href="mailto:contact@mulot-app.fr">contact@mulot-app.fr</a><span>© 2026 Mulot</span></div></footer>
+
+<script>
+/* ===== Démo : potager isométrique ===== */
+(function(){
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),T=document.getElementById('t'),play=document.getElementById('play'),mo=document.getElementById('mo'),ev=document.getElementById('ev'),fr=document.getElementById('fr'),frm=document.getElementById('frm');
+var MONTHS=['','janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre'];
+/* chaque carré : une ou deux cultures {nom, type, semis, prêt, fin, verbe} (mois décimaux) */
+var BEDS=[
+ {x:0,y:0,c:[{n:'Salades',k:'sal',s:3.2,r:5.2,e:6.0,v:'On sème'},{n:'Haricots',k:'har',s:6.2,r:8.4,e:9.9,v:'On sème'}]},
+ {x:3,y:0,c:[{n:'Carottes',k:'car',s:3.8,r:7.0,e:8.8,v:'On sème'}]},
+ {x:0,y:3,c:[{n:'Tomates',k:'tom',s:4.6,r:7.3,e:10.6,v:'On plante',tender:1}]},
+ {x:3,y:3,c:[{n:'Courgettes',k:'cou',s:5.0,r:7.0,e:10.4,v:'On plante',tender:1}]}
+];
+var SZ=2.2,BH=0.38,W=900,H=560,U=W/7.1,OX=W/2+0.0*U,OY=1.0*U;
+var t=3.2,frost=false,sel=-1,touched=false;
+function P(x,y,z){return [OX+(x-y)*0.5*U,OY+(x+y)*0.25*U-z*0.5*U]}
+function poly(pts,fill,stroke){cx.beginPath();for(var i=0;i<pts.length;i++){var p=P(pts[i][0],pts[i][1],pts[i][2]||0);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=1.5;cx.stroke()}}
+function blob(x,y,z,r,fill){var p=P(x,y,z);cx.beginPath();cx.ellipse(p[0],p[1],r*U*0.75,r*U*0.42,0,0,6.2832);cx.fillStyle=fill;cx.fill()}
+function line(a,b,col,w){var p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.strokeStyle=col;cx.lineWidth=w;cx.lineCap='round';cx.stroke()}
+function g(c){if(t<c.s||t>=c.e)return -1;return Math.max(0,Math.min(1,(t-c.s)/(c.r-c.s)))}
+function cur(b){for(var i=0;i<b.c.length;i++){if(t>=b.c[i].s&&t<b.c[i].e)return b.c[i]}return null}
+function ground(){
+ var sky=cx.createLinearGradient(0,0,0,H);sky.addColorStop(0,frost?'#a9b9d4':'#f1f2ef');sky.addColorStop(1,frost?'#c3cee2':'#e3e6e1');cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+ var a=-0.9,b=6.1;
+ poly([[a,b,0],[b,b,0],[b,b,-0.45],[a,b,-0.45]],'#6e5036');poly([[b,a,0],[b,b,0],[b,b,-0.45],[b,a,-0.45]],'#5a412b');
+ poly([[a,a],[b,a],[b,b],[a,b]],frost?'#a6bf9f':'#7fb36b');
+ poly([[2.28,a],[2.92,a],[2.92,b],[2.28,b]],frost?'#d5d6cf':'#dcc9a3');poly([[a,2.28],[b,2.28],[b,2.92],[a,2.92]],frost?'#d5d6cf':'#dcc9a3');
+}
+function bedBox(b){
+ var x=b.x,y=b.y,s=SZ;
+ poly([[x,y+s,0],[x+s,y+s,0],[x+s,y+s,BH],[x,y+s,BH]],'#b98a54');
+ poly([[x+s,y,0],[x+s,y+s,0],[x+s,y+s,BH],[x+s,y,BH]],'#9a7040');
+ poly([[x,y,BH],[x+s,y,BH],[x+s,y+s,BH],[x,y+s,BH]],'#c79a62');
+ var i=0.1;poly([[x+i,y+i,BH],[x+s-i,y+s-i*0+0,BH],[x+s-i,y+s-i,BH],[x+i,y+s-i,BH]].map(function(p,k){return k==1?[x+s-i,y+i,BH]:p}),'#5b3f2b');
+}
+function plants(b,c){
+ var gr=g(c);if(gr<0)return;var x0=b.x+0.12,y0=b.y+0.12,s=SZ-0.24,list=[],n,i,j;
+ if(c.k=='sal'||c.k=='har'){n=3}else if(c.k=='car'){n=5}else if(c.k=='cou'){n=1}else{n=2}
+ for(i=0;i<n;i++)for(j=0;j<n;j++)list.push([x0+s*(i+0.5)/n,y0+s*(j+0.5)/n]);
+ list.sort(function(a,b){return (a[0]+a[1])-(b[0]+b[1])});
+ list.forEach(function(p,q){var X=p[0],Y=p[1],z=BH;
+  if(c.k=='sal'){var r=0.07+0.2*gr;blob(X,Y,z,r*1.0,'#5f9f4a');blob(X,Y,z+0.03,r*0.8,'#7cc062');blob(X,Y,z+0.06,r*0.5,gr>0.9?'#c9e68f':'#9bd37a')}
+  else if(c.k=='car'){var h=0.06+0.3*gr,k;for(k=-1;k<=1;k++){line([X+k*0.04,Y,z],[X+k*0.06,Y-k*0.02,z+h],k?'#4f9a3d':'#69b650',2.2)}if(gr>0.95)blob(X,Y,z,0.04,'#ec8a2c')}
+  else if(c.k=='tom'){var h2=0.15+1.35*gr;line([X,Y,z],[X,Y,z+h2+0.1],'#8a6238',2.5);var m=Math.max(1,Math.round(1+gr*4)),a;for(a=0;a<m;a++){var zz=z+0.1+(h2-0.1)*a/m;blob(X-0.08,Y,zz,0.1+0.1*gr,'#3f8a3a');blob(X+0.08,Y,zz+0.05,0.1+0.1*gr,'#4d9c44')}
+   if(gr>0.72){var f=(gr-0.72)/0.28,col=f<0.5?'#8fbf4a':(f<0.85?'#e9852a':'#d8322b'),ff;for(ff=0;ff<3;ff++){blob(X+(ff-1)*0.1,Y+0.05,z+0.35+ff*0.22*h2/1.5,0.045,col)}}}
+  else if(c.k=='cou'){var r2=0.1+0.8*gr;blob(X,Y,z,r2,'#3f8a3a');blob(X-r2*0.3,Y+r2*0.1,z+0.06,r2*0.7,'#52a248');blob(X+r2*0.3,Y-r2*0.1,z+0.1,r2*0.55,'#66b658');
+   if(gr>0.6)blob(X+0.05,Y,z+0.14,0.05,'#f5c52c');if(gr>0.9){line([X+r2*0.5,Y+r2*0.3,z+0.06],[X+r2*0.9,Y+r2*0.55,z+0.1],'#7fb24a',5)}}
+  else if(c.k=='har'){var h3=0.15+0.95*gr;line([X,Y,z],[X,Y,z+h3+0.1],'#8a6238',2);var mm=Math.max(1,Math.round(1+gr*3)),aa;for(aa=0;aa<mm;aa++){blob(X,Y,z+0.1+(h3-0.1)*aa/mm,0.09+0.07*gr,'#4a9a3e')}if(gr>0.85){line([X+0.05,Y,z+0.5],[X+0.07,Y,z+0.3],'#9bcf5a',3)}}
+ });
+}
+function pill(txt,px,py,fill,col){var k=W/Math.max(300,cv.clientWidth),fs=Math.min(30,Math.max(13,13*k));cx.font='600 '+Math.round(fs)+'px -apple-system,Segoe UI,Roboto,sans-serif';var w=cx.measureText(txt).width+fs*1.4,h=fs*2,r=h/2;cx.beginPath();cx.moveTo(px-w/2+r,py-h/2);cx.arcTo(px+w/2,py-h/2,px+w/2,py+h/2,r);cx.arcTo(px+w/2,py+h/2,px-w/2,py+h/2,r);cx.arcTo(px-w/2,py+h/2,px-w/2,py-h/2,r);cx.arcTo(px-w/2,py-h/2,px+w/2,py-h/2,r);cx.closePath();cx.fillStyle=fill;cx.fill();cx.fillStyle=col;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(txt,px,py+1)}
+function draw(){
+ cx.clearRect(0,0,W,H);ground();
+ var order=[BEDS[0],BEDS[1],BEDS[2],BEDS[3]];
+ order.forEach(function(b){bedBox(b);var c=cur(b);if(c)plants(b,c);
+  if(frost){poly([[b.x,b.y,BH+0.02],[b.x+SZ,b.y,BH+0.02],[b.x+SZ,b.y+SZ,BH+0.02],[b.x,b.y+SZ,BH+0.02]],'rgba(225,240,255,.45)')}
+ });
+ /* étiquettes (par-dessus) */
+ order.forEach(function(b){var c=cur(b),lab,fill,col,p=P(b.x+SZ*0.5,b.y+SZ*0.5,BH+0.55);
+  if(!c){lab='Libre';fill='rgba(255,255,255,.85)';col='#3d5448'}
+  else{var gr=g(c);if(gr>=1){lab=c.n+' · prêt !';fill='#e8742a';col='#fff'}else{lab=c.n+' · '+Math.round(gr*100)+' %';fill='rgba(255,255,255,.92)';col='#14583d'}}
+  pill(lab,p[0],p[1],fill,col)});
+ if(sel>=0){var s=BEDS[sel];poly([[s.x-0.04,s.y-0.04,BH+0.03],[s.x+SZ+0.04,s.y-0.04,BH+0.03],[s.x+SZ+0.04,s.y+SZ+0.04,BH+0.03],[s.x-0.04,s.y+SZ+0.04,BH+0.03]],null,'#ffd24a');cx.lineWidth=4}
+ if(frost){cx.fillStyle='rgba(30,55,110,.22)';cx.fillRect(0,0,W,H)}
+}
+var FICHE={sal:['Salades (Astéracées)','Dans un carré de 1,2 m : 9 pieds, espacés de 40 cm.','Ensuite : haricots ou carottes, une autre famille.'],har:['Haricots (Fabacées)','9 pieds avec tuteurs, à 40 cm.','Ils enrichissent le sol en azote : bien avant des tomates ou des courges.'],car:['Carottes (Apiacées)','Des rangs tous les 20 cm, à éclaircir à 5 cm.','Jamais deux années de suite au même endroit.'],tom:['Tomates (Solanacées)','4 pieds tuteurés, à 60 cm.','Elles ne reviennent pas avant 3 ans. Évite aussi pommes de terre et aubergines au même endroit.'],cou:['Courgettes (Cucurbitacées)','1 pied généreux, avec 1 m d\'espace.','Après elles : salades d\'automne ou mâche.']};
+var bx=document.getElementById('bx'),bh=document.getElementById('bh');
+function fiche(){
+ if(sel<0){bh.textContent='Touche un carré';bx.textContent='Tu verras quoi y planter, combien de pieds, et ce qui vient ensuite.';return}
+ var b=BEDS[sel],c=cur(b);
+ if(!c){var nx=null;b.c.forEach(function(q){if(q.s>t&&!nx)nx=q});bh.textContent='Carré libre';bx.textContent=nx?'Prochaine culture prévue : '+nx.n.toLowerCase()+', à partir de '+MONTHS[Math.floor(nx.s)]+'.':'Carré libre. Mulot te propose un engrais vert pour reposer la terre.';return}
+ var F=FICHE[c.k];bh.textContent=F[0];bx.textContent=F[1]+' '+F[2]}
+function events(){
+ var m=Math.floor(t),out=[];
+ BEDS.forEach(function(b){b.c.forEach(function(c){
+  if(Math.floor(c.s)===m)out.push(c.v+' les '+c.n.toLowerCase()+'.');
+  else if(Math.floor(c.r)===m)out.push('Les '+c.n.toLowerCase()+' sont prêtes à récolter.');
+  else if(t>=c.r&&t<c.e&&Math.floor(c.e)===m)out.push('Dernière récolte de '+c.n.toLowerCase()+'.');
+ })});
+ if(!out.length)out.push('Rien d\'urgent : tu arroses, tu observes, tu profites.');
+ mo.textContent='En '+MONTHS[m];
+ ev.innerHTML='';out.forEach(function(s){var li=document.createElement('li');li.textContent=s;ev.appendChild(li)});
+}
+function frostMsg(){
+ if(!frost){frm.textContent='Mulot regarde la météo de ton terrain et te prévient la veille.';return}
+ var tender=[];BEDS.forEach(function(b){var c=cur(b);if(c&&c.tender&&g(c)>=0)tender.push(c.n.toLowerCase())});
+ frm.textContent=tender.length?'Gel annoncé cette nuit sur ton terrain. Ce soir, couvre les '+tender.join(' et les ')+' avec un voile.':'Gel annoncé cette nuit, mais rien de fragile n\'est en terre : tu peux dormir tranquille.';
+}
+function upd(){t=parseFloat(T.value);draw();events();frostMsg();fiche()}
+T.addEventListener('input',function(){touched=true;stop();upd()});
+cv.style.cursor='pointer';
+cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height,d=2*(px-OX)/U,s=4*(py-OY+BH*0.5*U)/U,x=(s+d)/2,y=(s-d)/2,f=-1;BEDS.forEach(function(b,i){if(x>=b.x&&x<=b.x+SZ&&y>=b.y&&y<=b.y+SZ)f=i});touched=true;sel=(f===sel)?-1:f;upd()});
+fr.addEventListener('click',function(){frost=!frost;fr.setAttribute('aria-pressed',frost);fr.textContent=frost?'Retirer la gelée':'Simuler une gelée';upd()});
+var timer=0;
+function stop(){if(timer){clearInterval(timer);timer=0}play.textContent='▶';play.setAttribute('aria-label','Lancer la saison')}
+play.addEventListener('click',function(){
+ if(timer){stop();return}
+ if(parseFloat(T.value)>=10.85)T.value=3;
+ play.textContent='❚❚';play.setAttribute('aria-label','Mettre en pause');
+ timer=setInterval(function(){var v=parseFloat(T.value)+0.05;if(v>=10.9){T.value=10.9;upd();stop();return}T.value=v;upd()},70)
+});
+var dpr=Math.min(window.devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;cx.scale(dpr,dpr);
+upd();
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!touched&&!timer&&parseFloat(T.value)<4){io.disconnect();play.click()}})},{threshold:0.7});io.observe(cv)}
+window.addEventListener('resize',function(){draw()});
+})();
+/* ===== Formulaire ===== */
+(function(){
+var U="https://dlvkemsfxdbpjoyguiwp.supabase.co",K="sb_publishable_xW-8qV-lg1qfp1yMgzxWhQ_G7dfDORG";
+var f=document.getElementById("f"),out=document.getElementById("out"),go=document.getElementById("go");
+function say(t,c){out.className="msg "+c;out.textContent=t}
+function val(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+function ints(){return Array.prototype.map.call(f.querySelectorAll('input[name="int"]:checked'),function(e){return e.value}).join(",")||null}
+function mail(d){return "mailto:contact@mulot-app.fr?subject="+encodeURIComponent("Liste d'attente Mulot Potager")+"&body="+encodeURIComponent("E-mail : "+d.email+"\nCulture : "+(d.profil||"")+"\nIntérêts : "+(d.interets||"")+"\nPrix : "+(d.prix==null?"":d.prix+" €")+"\nMessage : "+(d.message||""))}
+f.addEventListener("submit",function(e){
+ e.preventDefault();
+ var d={email:f.email.value.trim().toLowerCase(),profil:val("profil"),interets:ints(),prix:val("prix")==null?null:+val("prix"),message:f.message.value.trim()||null,consent:document.getElementById("cs").checked,src:(location.search.match(/[?&]src=([\w-]{1,30})/)||[])[1]||null};
+ if(document.getElementById("hp").value){say("Merci, c'est noté.","ok");f.reset();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)){say("Cet e-mail ne semble pas valide. Vérifie-le et réessaie.","err");f.email.focus();return}
+ if(!d.consent){say("Coche la case pour que nous puissions te prévenir de l'ouverture.","err");return}
+ go.disabled=true;go.textContent="Envoi…";
+ fetch(U+"/rest/v1/potager_attente",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)}).then(function(r){
+  if(r.ok){say("C'est noté, merci ! Tu recevras un e-mail à l'ouverture de Mulot Potager.","ok");f.reset()}
+  else if(r.status===409){say("Tu es déjà inscrit(e) avec cet e-mail. Rien d'autre à faire.","ok")}
+  else{throw new Error(r.status)}
+ }).catch(function(){
+  out.className="msg err";out.innerHTML="L'envoi n'a pas marché. Tu peux nous écrire directement : <a href=\""+mail(d)+"\">envoyer mon inscription par e-mail</a>."
+ }).then(function(){go.disabled=false;go.textContent="Ça m'intéresse"})
+});
+})();
+</script>
+</body>
+</html>
